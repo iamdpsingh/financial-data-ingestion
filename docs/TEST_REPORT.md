@@ -1,12 +1,12 @@
 # Component 68 validation report
 
-Date: 2026-12-03 (Asia/Kolkata). Local tested application/source revision: `eb078969a97cb0db9a8505c6423b9c53b660a48b`. Completion scope: documented standalone local version 0.1.0.
+Date: 2026-12-03 (Asia/Kolkata). Local tested application/source revision: `2c51592a7784c9ff689fd8a4353b4d695349e82f`. Completion scope: documented standalone local version 0.1.0.
 
 ## Automated correctness and failure tests
 
 Command: `uv run pytest -q --cov=platform_ingestion --cov-report=term-missing --cov-fail-under=90`
 
-**22 passed**, no warnings, **95.36% statement coverage**; the predeclared 90% minimum passed. [Raw test and coverage output](test-results.txt). Test source records independent expected values/invariants, rejected inputs, failure/restart behavior and concurrency where applicable. Coverage does not certify correctness/security by itself.
+**23 passed**, no warnings, **95.73% statement coverage**; the predeclared 90% minimum passed. [Raw test and coverage output](test-results.txt). Test source records independent expected values/invariants, rejected inputs, failure/restart behavior and concurrency where applicable. Coverage does not certify correctness/security by itself.
 
 ## Executable checks
 
@@ -18,7 +18,7 @@ Command: `uv run pytest -q --cov=platform_ingestion --cov-report=term-missing --
 
 ## Performance evidence
 
-`uv run python scripts/benchmark.py`: capture, normalize and export 500 records. Measured **22.399 ms**, passing the predeclared **5000 ms** local regression budget. [Environment, workload and raw measurements](benchmark.json).
+`uv run python scripts/benchmark.py`: capture, normalize and export 500 records. Measured **19.349 ms**, passing the predeclared **5000 ms** local regression budget. [Environment, workload and raw measurements](benchmark.json).
 
 The workload is 500 synthetic records/operations on local Darwin/arm64 with Python 3.12.12. This is not a production throughput, latency SLO or institutional-capacity claim.
 
