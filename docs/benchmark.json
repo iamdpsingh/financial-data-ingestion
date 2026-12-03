@@ -2,7 +2,7 @@
   "component_id": 68,
   "records": 500,
   "workload": "capture, normalize and export 500 records",
-  "elapsed_ms": 17.356,
+  "elapsed_ms": 22.399,
   "budget_ms": 5000,
   "passed": true,
   "environment": {
