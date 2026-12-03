@@ -6,6 +6,7 @@ import json
 import os
 import tempfile
 import time
+from itertools import islice
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -157,9 +158,13 @@ class Ingestor:
             reader = csv.DictReader(io.StringIO(text))
             if not reader.fieldnames or len(reader.fieldnames) != len(set(reader.fieldnames)):
                 raise ComponentError("Missing or duplicate CSV columns")
-            rows = list(reader)
+            rows = list(islice(reader, 50_001))
         else:
-            rows = [text] if source.format == "text" else text.splitlines()
+            rows = (
+                [text]
+                if source.format == "text"
+                else [line.rstrip("\r\n") for line in islice(io.StringIO(text), 50_001)]
+            )
         if len(rows) > 50_000:
             raise ComponentError("Snapshot record limit exceeded")
         with self.db.transaction() as db:
@@ -212,7 +217,7 @@ class Ingestor:
                             version,
                             self.clock(),
                         )
-                    except (ValueError, TypeError, KeyError):
+                    except (ValueError, TypeError, KeyError, RecursionError):
                         db.execute(
                             "INSERT OR IGNORE INTO quarantine VALUES (?,?,?,?,?,?)",
                             (

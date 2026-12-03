@@ -193,3 +193,11 @@ def test_raw_capture_failure_never_publishes_partial_hash_object(store, monkeypa
     monkeypatch.setattr(os, "fsync", original)
     assert store.blob(data) == version
     assert (store.root / "raw" / version).read_bytes() == data
+
+
+def test_record_count_cap_and_deep_source_json_are_bounded(store):
+    with pytest.raises(ComponentError):
+        store.ingest({"name": "prices"}, b"{}\n" * 50_001)
+    nested = ("[" * 1100 + "0" + "]" * 1100).encode()
+    result = store.ingest({"name": "prices"}, nested)
+    assert result["quarantined"] == 1 and result["inserted"] == 0
